@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f3ea">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="SceneStudy">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <title>SceneStudy — 高频词与英语短语</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=9">
+  <link rel="stylesheet" href="pwa.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="SceneStudy home">
+        <span class="brand-mark">S</span>
+        <span>SceneStudy</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="home">
+          <span class="nav-icon">⌂</span><span>Today</span>
+        </button>
+        <button class="nav-item" data-view="study">
+          <span class="nav-icon">◫</span><span>Study</span>
+          <span class="nav-count" id="dueNavCount">0</span>
+        </button>
+        <button class="nav-item" data-view="library">
+          <span class="nav-icon">▤</span><span>Library</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-section">
+        <div class="section-label">Your course</div>
+        <button class="course-pill" data-view="library">
+          <span class="course-cover">🎬</span>
+          <span class="course-copy">
+            <strong id="sidebarDeckName">Movie English</strong>
+            <small id="sidebarDeckCount">0 phrases</small>
+          </span>
+        </button>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="streak-mini"><span>🔥</span><strong id="miniStreak">0 day streak</strong></div>
+        <p>A little every day becomes a lot.</p>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+        <div class="topbar-title" id="topbarTitle">Today</div>
+        <button class="primary-button compact" id="openImportTop">＋ Add phrases</button>
+      </header>
+
+      <section class="view active" id="homeView">
+        <details class="phone-tools" id="phoneTools">
+          <summary>📱 iPhone 安装与离线学习 <span id="offlineBadge">尚未下载</span></summary>
+          <div class="phone-tools-body">
+            <p id="installHint">在 iPhone 的 Safari 中打开此网址，点“分享” → “添加到主屏幕”。若有“作为网页 App 打开”，请开启。</p>
+            <p>添加到主屏幕后，从桌面图标打开，再下载离线学习包：5000 个高频词、日常短语和 Andrew 男声。</p>
+            <button class="secondary-button" id="downloadOffline" type="button">下载离线学习包</button>
+            <button class="secondary-button" id="applyAppUpdate" type="button" hidden>更新 App</button>
+            <div class="backup-controls">
+              <button class="secondary-button" id="exportProgress" type="button">备份学习进度</button>
+              <button class="secondary-button" id="restoreProgress" type="button">恢复进度</button>
+              <input id="progressFile" type="file" accept="application/json,.json" hidden>
+            </div>
+            <p>进度只保存在当前设备、当前网址。换手机或换网址前请备份。<a href="vocabulary-sources.html" target="_blank" rel="noopener">词库来源</a></p>
+            <p id="offlineStatus" role="status" aria-live="polite">学习进度保存在这台设备上。首次使用需要联网。</p>
+          </div>
+        </details>
+        <div class="hero-grid">
+          <div class="welcome-block">
+            <span class="eyebrow" id="todayLabel">TODAY</span>
+            <h1>筛掉会的，<br><em>只学不熟的。</em></h1>
+            <p>5000 个常用词 + 日常短语。新卡片连续两次确认“会”，就移出待学词库；不熟的继续复习。</p>
+            <button class="primary-button large" id="startReviewButton">
+              Start today’s review <span>→</span>
+            </button>
+          </div>
+
+          <div class="daily-card">
+            <div class="daily-card-top">
+              <div>
+                <span class="eyebrow light">DAILY REVIEW</span>
+                <h2><span id="dueCount">0</span> phrases</h2>
+              </div>
+              <span class="clock-icon">◷</span>
+            </div>
+            <div class="progress-ring-wrap">
+              <div class="progress-ring" id="progressRing">
+                <div><strong id="reviewedToday">0</strong><small>reviewed</small></div>
+              </div>
+            </div>
+            <div class="daily-footer">
+              <span><i class="dot due"></i> Due now</span>
+              <span><i class="dot new"></i> New today</span>
+            </div>
+          </div>
+        </div>
+
+        <section class="section-block">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">YOUR PROGRESS</span>
+              <h2>Small steps, strong memory.</h2>
+            </div>
+          </div>
+          <div class="stat-grid">
+            <article class="stat-card coral">
+              <span class="stat-icon">◴</span>
+              <strong id="streakStat">0</strong>
+              <span>day streak</span>
+              <small>Keep the rhythm going</small>
+            </article>
+            <article class="stat-card sage">
+              <span class="stat-icon">✓</span>
+              <strong id="learnedStat">0</strong>
+              <span>phrases learned</span>
+              <small id="masteryCaption">Your collection is waiting</small>
+            </article>
+            <article class="stat-card sky">
+              <span class="stat-icon">↗</span>
+              <strong id="retentionStat">—</strong>
+              <span>memory strength</span>
+              <small>Estimated by your reviews</small>
+            </article>
+          </div>
+        </section>
+
+        <section class="section-block how-it-works">
+          <div class="section-heading"><div><span class="eyebrow">THE METHOD</span><h2>Turn a script into lasting English</h2></div></div>
+          <div class="steps">
+            <div class="step"><b>1</b><div><strong>Ask Codex to structure it</strong><p>Turn your movie script into useful phrases, meanings, and examples.</p></div></div>
+            <div class="step"><b>2</b><div><strong>Paste it into SceneStudy</strong><p>Import JSON or a simple tab-separated list in seconds.</p></div></div>
+            <div class="step"><b>3</b><div><strong>Review at the right time</strong><p>The scheduler brings each phrase back just before you forget it.</p></div></div>
+          </div>
+        </section>
+      </section>
+
+      <section class="view" id="studyView">
+        <div class="study-header">
+          <button class="text-button" data-view="home">← Today</button>
+          <div class="study-progress"><span id="studyProgressText">0 of 0</span><div><i id="studyProgressBar"></i></div></div>
+          <div class="voice-controls">
+            <label class="auto-speak" title="Read every new question aloud"><input type="checkbox" id="autoSpeakToggle" checked><span>Auto</span></label>
+            <select id="voiceSelect" aria-label="English voice" title="Choose an English voice"></select>
+            <button class="icon-button" id="speakButton" title="Listen again" aria-label="Listen again">◖))</button>
+          </div>
+        </div>
+
+        <div class="study-stage" id="studyStage">
+          <div class="quiz-card" id="quizCard">
+            <div class="card-scene" id="cardScene">MOVIE PHRASE</div>
+            <span class="card-label">Fast recognition</span>
+            <h2 id="cardPhrase">You’re going to need a bigger boat.</h2>
+            <p class="context-line" id="cardContext">Said when a problem is much bigger than expected.</p>
+            <div class="fast-review">
+              <p class="fast-prompt" id="fastPrompt">Do you know its Chinese meaning?</p>
+              <div class="fast-reveal" id="fastReveal" aria-live="polite">
+                <strong id="chineseMeaning"></strong>
+              </div>
+              <div class="fast-actions">
+                <button class="fast-button negative" id="fastNegative">Not yet</button>
+                <button class="fast-button positive" id="fastPositive">Yes, I know</button>
+              </div>
+              <div class="fast-result" id="fastResult" aria-live="polite"></div>
+            </div>
+          </div>
+          <div class="phrase-breakdown" id="feedbackVocabulary"></div>
+          <div class="quiz-hint"><span id="quizHint">Answer from memory before revealing it</span><span>← No · Yes → · R replay</span></div>
+        </div>
+
+        <div class="empty-study" id="emptyStudy">
+          <div class="empty-icon">✓</div><h2>这一轮完成了</h2>
+          <p>会的已移出待学词库。不熟的会按复习时间回来。</p>
+          <button class="primary-button" id="continueScreening" hidden>继续下一轮筛词</button>
+          <button class="primary-button" id="emptyAddButton">Add more phrases</button>
+        </div>
+      </section>
+
+      <section class="view" id="libraryView">
+        <div class="page-heading">
+          <div><span class="eyebrow">YOUR COLLECTION</span><h1>待学词库</h1><p>5000 个高频词与日常短语。已掌握的默认隐藏，可随时恢复。</p></div>
+          <button class="primary-button" id="openImportLibrary">＋ Add phrases</button>
+        </div>
+        <div class="library-toolbar">
+          <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search phrases or meanings…"></label>
+          <select id="statusFilter" aria-label="Filter by learning status">
+            <option value="all">待学习</option><option value="new">新词句</option><option value="learning">学习中</option><option value="mastered">已掌握（可恢复）</option>
+          </select>
+        </div>
+        <div class="phrase-table" id="phraseTable"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="importModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="importTitle">
+      <button class="modal-close" id="closeImport" aria-label="Close">×</button>
+      <span class="eyebrow">BUILD YOUR DECK</span>
+      <h2 id="importTitle">Add phrases from a movie</h2>
+      <p class="modal-intro">Paste structured content from Codex as JSON, or one phrase per line separated with tabs.</p>
+      <div class="format-tabs">
+        <button class="active" data-import-tab="paste">Paste phrases</button>
+        <button data-import-tab="prompt">Codex prompt</button>
+      </div>
+      <div class="tab-panel active" id="pastePanel">
+        <label class="field-label" for="deckNameInput">Movie or deck name</label>
+        <input class="text-input" id="deckNameInput" value="Movie English" placeholder="e.g. The Intern">
+        <label class="field-label" for="importText">Structured phrases</label>
+        <textarea id="importText" placeholder='[{"phrase":"I’m on it.", "meaning":"I will handle it.", "meaningZh":"我来处理。", "context":"At work", "example":"Leave the report to me — I’m on it.", "note":"on it = taking action"}]'></textarea>
+        <div class="format-note"><strong>Quick format:</strong> phrase ⇥ English meaning ⇥ Chinese meaning ⇥ context ⇥ example ⇥ memory hint</div>
+        <div class="import-error" id="importError"></div>
+        <button class="primary-button full" id="importButton">Import phrases</button>
+      </div>
+      <div class="tab-panel" id="promptPanel">
+        <p class="prompt-help">Copy this prompt, add your movie script, and send it to Codex. Then paste the JSON result into the first tab.</p>
+        <pre id="codexPrompt">Turn the movie script below into English-learning flashcards.
+
+Choose useful, natural phrases (not isolated basic words). For each one, give:
+- phrase: the exact phrase from the script
+- meaning: a simple English explanation for an English learner
+- meaningZh: a short, natural Simplified Chinese translation of the phrase itself (translate idioms by their intended meaning, never word-for-word)
+- context: who says it and what is happening, without spoilers if possible
+- example: one new natural example sentence
+- note: a short memory hint, collocation, or grammar note
+
+Return ONLY a valid JSON array. Use this shape:
+[{"phrase":"...","meaning":"...","meaningZh":"...","context":"...","example":"...","note":"..."}]
+
+MOVIE SCRIPT:
+[paste the script here]</pre>
+        <button class="secondary-button full" id="copyPrompt">Copy prompt</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="suits-season-3.js?v=7"></script>
+  <script src="personal-english.js?v=10"></script>
+  <script src="suits-vocabulary.js?v=8"></script>
+  <script src="chinese-meanings.js?v=5"></script>
+  <script src="audio-manifest.js?v=9"></script>
+  <script src="high-frequency.js?v=1"></script>
+  <script src="js/scheduler.js?v=2"></script>
+  <script src="js/card-store.js?v=3"></script>
+  <script src="js/fast-review.js?v=5"></script>
+  <script src="app.js?v=20"></script>
+  <script src="js/progress-backup.js?v=1"></script>
+  <script src="pwa-config.js"></script>
+  <script src="pwa.js"></script>
+</body>
+</html>

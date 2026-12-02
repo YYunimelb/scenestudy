@@ -1,0 +1,21 @@
+.phone-tools { border:1px solid var(--line); border-radius:14px; margin:0 0 24px; background:#fffdf7; font-size:14px; }
+.phone-tools summary { cursor:pointer; padding:15px 18px; font-weight:600; }
+.phone-tools summary span { float:right; font-size:12px; color:var(--green); }
+.phone-tools-body { padding:0 18px 14px; line-height:1.65; }
+.phone-tools-body p { margin:8px 0 12px; }
+.phone-tools-body button { margin:0 8px 8px 0; }
+.phone-tools-body button[hidden] { display:none; }
+#offlineStatus { color:var(--muted); font-size:12px; }
+.library-meta { font-size:14px; color:var(--muted); padding:10px; }
+.backup-controls { margin-top:10px; }
+#continueScreening { margin:0 10px 12px 0; }
+#continueScreening[hidden], #progressFile[hidden] { display:none; }
+@supports(padding:max(0px)) {
+  body { padding-top:env(safe-area-inset-top); }
+  .view { padding-bottom:max(50px, env(safe-area-inset-bottom)); }
+}
+@media(max-width:620px) {
+  .phone-tools summary { padding:12px; font-size:13px; }
+  .phone-tools summary span { float:none; display:block; margin-top:5px; }
+  input, textarea, select { font-size:16px; }
+}
