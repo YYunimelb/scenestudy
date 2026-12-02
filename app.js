@@ -49,14 +49,20 @@ function loadState() {
       }
       const oldDefaultName = ["Suits — Season 3", "Movie English", "Personal English + Suits — Season 3"].includes(saved.deckName);
       const loaded = { ...fresh, ...saved, deckName: oldDefaultName ? fresh.deckName : saved.deckName, contentVersion: CONTENT_VERSION, cards };
-      if (saved.contentVersion !== CONTENT_VERSION) localStorage.setItem(STORAGE_KEY, JSON.stringify(loaded));
+      if (saved.contentVersion !== CONTENT_VERSION) {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(loaded)); }
+        catch (_) { /* Keep loaded progress even if the enlarged deck exceeds storage. */ }
+      }
       return loaded;
     }
   } catch (_) {}
   return initialState();
 }
 
-function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); return true; }
+  catch (_) { showToast("设备存储不足，当前进度尚未保存。请先备份学习进度。"); return false; }
+}
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
 
@@ -292,7 +298,7 @@ function speakCurrent() {
   const neuralKey = selectedMode.startsWith("neural:") ? selectedMode.slice(7) : null;
   if (neuralKey) {
     const generatedClip = loadGeneratedAudio()[neuralKey]?.[card.phrase];
-    const localClip = (window.SCENESTUDY_AUDIO_VOICES && window.SCENESTUDY_AUDIO_VOICES[neuralKey]?.clips[card.phrase]) || generatedClip;
+    const localClip = (window.SCENESTUDY_AUDIO_VOICES && window.SCENESTUDY_AUDIO_VOICES[neuralKey]?.clips[card.phrase]) || generatedClip || window.SCENESTUDY_AUDIO_VOICES?.andrew?.clips[card.phrase];
     if (!localClip) {
       showToast("Natural audio is not available for this imported phrase yet.");
       return;

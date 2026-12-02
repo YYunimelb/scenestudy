@@ -75,7 +75,10 @@ self.addEventListener("fetch", event => {
     event.respondWith(audioResponse(request));
   } else if (request.mode === "navigate") {
     // Serve only our explicitly cached app document, never an authentication page.
-    event.respondWith(caches.open(SHELL_CACHE).then(cache => cache.match(new URL("index.html", self.registration.scope).href)).then(cached => cached || fetch(request)));
+    event.respondWith(caches.open(SHELL_CACHE).then(async cache => {
+      const page = shellURLs.has(url.href) ? url.href : new URL("index.html", self.registration.scope).href;
+      return await cache.match(page) || fetch(request);
+    }));
   } else if (shellURLs.has(url.href)) {
     event.respondWith(caches.open(SHELL_CACHE).then(cache => cache.match(request)).then(cached => cached || fetch(request)));
   }
