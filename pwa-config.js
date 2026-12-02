@@ -1,5 +1,5 @@
 globalThis.SceneStudyOffline = Object.freeze({
-  version: "2026-12-02-2",
+  version: "2026-12-02-3",
   audioCache: "scenestudy-audio-v1",
   shell: [
     "./index.html", "./styles.css?v=9", "./pwa.css", "./pwa-config.js", "./pwa.js",

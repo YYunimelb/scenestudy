@@ -110,6 +110,7 @@ function renderDashboard() {
   $("#masteryCaption").textContent = state.cards.length ? `${Math.round(learned / state.cards.length * 100)}% of your collection started` : "Your collection is waiting";
   $("#sidebarDeckName").textContent = state.deckName;
   $("#sidebarDeckCount").textContent = `剩余 ${state.cards.filter(c => !c.retired && !c.deleted).length} · 已掌握 ${state.cards.filter(c => c.retired && !c.deleted).length}`;
+  $("#remainingSummary").textContent = $("#sidebarDeckCount").textContent;
   $("#continueScreening").hidden = !due;
   $("#todayLabel").textContent = new Intl.DateTimeFormat("en", { weekday: "long", month: "long", day: "numeric" }).format(new Date()).toUpperCase();
   $("#startReviewButton").textContent = due ? "开始复习" : "今天已完成";
@@ -318,7 +319,7 @@ function queueAutoSpeak() {
 }
 
 fastReview = window.SceneStudyFastReview.create({
-  retire: card => { card.retired = true; saveState(); showToast("已掌握，今后不再复习"); },
+  retire: card => { card.retired = true; if (saveState()) showToast("已掌握，今后不再复习"); },
   getDueCards: dueCards,
   getCards: () => state.cards,
   getDeckName: () => state.deckName,

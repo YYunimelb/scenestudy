@@ -8,6 +8,9 @@
 #offlineStatus { color:var(--muted); font-size:12px; }
 .library-meta { font-size:14px; color:var(--muted); padding:10px; }
 .backup-controls { margin-top:10px; }
+.welcome-block .remaining-summary { color:var(--green); font-weight:600; margin-top:0; }
+.fast-reveal { justify-content:flex-start; }
+.fast-reveal strong { flex:none; margin-block:auto; font-family:inherit; font-size:20px; line-height:1.35; }
 #continueScreening { margin:0 10px 12px 0; }
 #continueScreening[hidden], #progressFile[hidden] { display:none; }
 @supports(padding:max(0px)) {
